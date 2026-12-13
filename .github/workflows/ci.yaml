@@ -53,15 +53,16 @@ jobs:
             --push
         env:
           DOCKER_TOKEN: ${{ secrets.DOCKER_TOKEN }}
-      # --with-latest didn't actually add a :latest tag in practice (verified
-      # against a real push -- only the sha-derived tag landed on Docker Hub),
-      # so tag :latest explicitly rather than rely on undocumented behavior.
+      # --with-latest only tags :latest on a release tag build, never a push
+      # to main, so tag it explicitly. --no-prefix is required: without it
+      # paws prefixes non-sha versions with `v` and publishes :vlatest.
       # compose.yaml's image reference defaults to ${VERSION:-latest}.
       - name: Build and push runtime image (latest tag)
         run: |
           paws docker \
             --image mbround18/vtt-maps-portal \
             --version latest \
+            --no-prefix \
             --dockerfile infra/docker/Dockerfile \
             --context . \
             --target runtime \
