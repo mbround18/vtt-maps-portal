@@ -10,7 +10,7 @@ RUN pnpm install --frozen-lockfile
 COPY apps/web .
 RUN pnpm run build
 
-FROM rust:1.97.1-bookworm AS rust-builder
+FROM rust:1.97.1-trixie AS rust-builder
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends pkg-config && rm -rf /var/lib/apt/lists/*
 COPY Cargo.toml ./
@@ -18,7 +18,10 @@ COPY apps/api/Cargo.toml apps/api/Cargo.toml
 COPY apps/api/src apps/api/src
 RUN cargo build -p api --release --bins
 
-FROM debian:bookworm-slim AS runtime
+# trixie: bookworm has no fix for zlib1g (CRITICAL) or the gzip/curl/ldap/
+# perl/ncurses HIGHs. The rust-builder stage matches so the binaries link
+# against the same glibc/libssl as the runtime.
+FROM debian:trixie-slim AS runtime
 # `git` is required at runtime by the `mapper preload` CLI (it clones the
 # configured maps repo into a temp dir); harmless for the `api` server.
 # `apt-get upgrade` pulls Debian security fixes newer than the base image
