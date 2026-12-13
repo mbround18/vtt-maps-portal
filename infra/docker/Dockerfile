@@ -21,7 +21,12 @@ RUN cargo build -p api --release --bins
 FROM debian:bookworm-slim AS runtime
 # `git` is required at runtime by the `mapper preload` CLI (it clones the
 # configured maps repo into a temp dir); harmless for the `api` server.
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git && rm -rf /var/lib/apt/lists/*
+# `apt-get upgrade` pulls Debian security fixes newer than the base image
+# snapshot (perl, expat, glibc, pam, ... flagged by Trivy).
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && apt-get install -y --no-install-recommends ca-certificates git \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=rust-builder /app/target/release/api /app/api
 COPY --from=rust-builder /app/target/release/mapper /app/mapper
