@@ -9,7 +9,7 @@ jobs:
   rust:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: mbround18/paws/actions/paws-up@7d2ad18738d5cac1581ec07416887e61124a6e54 # main
         with:
           github-token: ${{ github.token }}
@@ -21,7 +21,7 @@ jobs:
       run:
         working-directory: apps/web
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: mbround18/paws/actions/paws-up@7d2ad18738d5cac1581ec07416887e61124a6e54 # main
         with:
           github-token: ${{ github.token }}
@@ -38,7 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: [rust, web]
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: mbround18/paws/actions/paws-up@7d2ad18738d5cac1581ec07416887e61124a6e54 # main
         with:
           github-token: ${{ github.token }}
