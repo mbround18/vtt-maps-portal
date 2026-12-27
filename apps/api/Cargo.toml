@@ -30,7 +30,7 @@ opentelemetry-otlp = { version = "0.27", features = ["grpc-tonic"] }
 opentelemetry_sdk = { version = "0.27", features = ["rt-tokio"] }
 tracing-opentelemetry = "0.28"
 url = "2"
-sha2 = "0.10"
+sha2 = "0.11"
 hex = "0.4"
 base64 = "0.23"
 image = { version = "0.25", default-features = true }
