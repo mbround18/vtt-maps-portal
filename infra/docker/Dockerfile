@@ -10,7 +10,7 @@ RUN pnpm install --frozen-lockfile
 COPY apps/web .
 RUN pnpm run build
 
-FROM rust:1.97.1-trixie AS rust-builder
+FROM rust:1.101.0-trixie AS rust-builder
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends pkg-config && rm -rf /var/lib/apt/lists/*
 COPY Cargo.toml ./
